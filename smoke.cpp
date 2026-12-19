@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 // Exercise the Windows queue guards and the exported plugin API without a game.
 #include "plugin.cpp"
 #include <cassert>

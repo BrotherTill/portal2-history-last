@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
 # Build the Windows plugin on Linux. Pass --client PATH for optional local validation.
 set -euo pipefail
 cd "$(dirname "$0")"

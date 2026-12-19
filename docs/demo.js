@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 const figure = document.querySelector('figure');
 const controls = figure.querySelector('.controls');
 const buttons = controls.querySelectorAll('button');

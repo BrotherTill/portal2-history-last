@@ -20,7 +20,7 @@ Designed for the **32-bit Windows game**. The plugin has been tested in Portal 2
 
 1. Quit Portal 2. Download [history-last.zip](https://github.com/BrotherTill/portal2-history-last/releases/latest/download/history-last.zip) from the release. GitHub's automatic source archives do not include a compiled DLL.
 2. In Steam, right-click **Portal 2 → Manage → Browse local files**.
-3. Extract the ZIP into the folder containing `portal2.exe`. Merge folders and keep other add-ons in place. Check these two paths.
+3. Unpack the ZIP and copy only the DLL and the `portal2` folder into the folder containing `portal2.exe`. Merge folders and keep other add-ons in place. Check these two paths.
 
 ```text
 Portal 2/
@@ -63,3 +63,9 @@ An optional [GitHub Actions workflow](ci/build.yml) is included for maintainers.
 The retail [Source plugin loader](https://sar.portal2.sr/) loads the DLL via a VDF. [Layout discovery](layout.hpp) checks the history and single-player Quick Play request types, their common queue and the expected insertion logic. A [game-thread timer](plugin.cpp) checks pending work roughly every 25 ms. [Stable partitioning](order.hpp) changes only the pending pointer order. In-flight requests stay in place. The plugin skips inconsistent queues and those larger than 4,096 entries. It makes no network requests.
 
 Independent community project, unaffiliated with Valve. Portal 2 and Steam belong to Valve.
+
+## License
+
+Copyright © 2026 BrotherTill. History Last is free software licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). It comes without warranty. This license also applies to the original v1.2.0 release.
+
+The release ZIP includes the license and corresponding source in `History-Last-source/`. Only the DLL and VDF are needed to play.

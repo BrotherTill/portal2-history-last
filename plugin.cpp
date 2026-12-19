@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "order.hpp"
@@ -101,7 +102,7 @@ struct Plugin {
         previousCount = 0;
     }
     virtual void UnPause() { paused = false; }
-    virtual const char *GetPluginDescription() { return "Portal 2 History Last 1.2.0"; }
+    virtual const char *GetPluginDescription() { return "Portal 2 History Last 1.2.1"; }
     virtual void LevelInit(const char *) {}
     virtual void ServerActivate(void *, int, int) {}
     virtual void GameFrame(bool) {}

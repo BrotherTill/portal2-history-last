@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Exercise the layout resolver with a synthetic image and optionally a local client."""
 import argparse
 import struct

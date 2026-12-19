@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 #include "layout.hpp"
 #include <cerrno>
 #include <cstdio>
