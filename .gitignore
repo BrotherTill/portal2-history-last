@@ -1,0 +1,4 @@
+/dist/
+*.dll
+*.exe
+__pycache__/

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+test -f dist/historylast.dll
+tmp=$(mktemp -d)
+export WINEPREFIX="$tmp/prefix" WINEDEBUG=-all WINEDLLOVERRIDES='mscoree,mshtml='
+trap 'wineserver -w || :; rm -rf "$tmp"' EXIT
+cp dist/historylast.dll "$tmp/"
+i686-w64-mingw32-g++ -std=c++17 -Wall -Wextra -Werror -O2 -static smoke.cpp -o "$tmp/smoke.exe" -lpsapi -luser32
+cd "$tmp"
+wine ./smoke.exe
+echo 'Windows smoke test passed'

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History Last — Faster Quick Play for Portal 2 Community Test Chambers</title>
+<meta name="description" content="A free Portal 2 plugin that moves Workshop history requests behind Quick Play. Keep your played chambers and spend less time waiting for the queue.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">History Last</a>
+  <nav aria-label="Main"><a href="#install">Install</a><a href="https://github.com/BrotherTill/portal2-history-last">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <div class="eyebrow"><span class="dot"></span>Portal 2 &nbsp; / &nbsp; Workshop plugin</div>
+    <h1>Chambers first.<br><span>History last.</span></h1>
+    <p>Quick Play can time out while Portal 2 looks up hundreds of old chambers. History Last lets your next puzzle jump the line.</p>
+    <a class="download" href="https://github.com/BrotherTill/portal2-history-last/releases/latest/download/history-last.zip">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 14v4h16v-4"/></svg>
+      Download plugin
+    </a>
+    <a class="instructions" href="#install">How to install ↓</a>
+    <small>Windows game build · Tested on Linux via Proton</small>
+  </div>
+  <figure>
+    <div class="topline"><span>Request queue</span><span>Simulation</span></div>
+    <svg viewBox="0 0 500 315" role="img" aria-labelledby="visualTitle">
+      <title id="visualTitle">A Quick Play request moving ahead of seven pending history requests</title>
+      <defs>
+        <pattern id="grid" width="68" height="34" patternUnits="userSpaceOnUse"><path d="M0 0 68 34M68 0 0 34" stroke="#d4dfe2" fill="none"/></pattern>
+        <g id="block" stroke="#1b3744" stroke-linejoin="round" stroke-width="1.5">
+          <path d="M-21 0 0 10.5 21 0V-45L0-56-21-45Z" fill="currentColor"/>
+          <path d="M0 10.5 21 0V-45L0-34.5Z" fill="#092f47" opacity=".23"/>
+          <path d="M-21-45 0-56 21-45 0-34.5Z" fill="white" fill-opacity=".4"/>
+          <path d="M0-34.5v45" fill="none"/>
+        </g>
+        <g id="old"><use href="#block" color="#bddeed"/><path d="m-15-30 9 4.5m-9 2 9 4.5" stroke="#304958" stroke-width="2.5"/></g>
+      </defs>
+      <path d="M0 208 395 10 500 62V104L105 302 0 250Z" fill="url(#grid)"/>
+      <g fill="#e1e9eb" stroke="#152932" stroke-linejoin="round" stroke-width="1.4">
+        <path d="M42 228 410 44 458 68 90 252Z"/>
+        <path d="M90 252v13L458 81V68Z" fill="#829aa3"/>
+        <path d="M42 228v13l48 24v-13Z" fill="#b3c9ce"/>
+        <path d="m81 244 368-184m-397 173 368-184" stroke="#839ca5"/>
+      </g>
+      <g transform="translate(103 211)">
+        <g class="history">
+          <use href="#old" x="301" y="-150.5"/>
+          <use href="#old" x="258" y="-129"/>
+          <use href="#old" x="215" y="-107.5"/>
+          <use href="#old" x="172" y="-86"/>
+          <use href="#old" x="129" y="-64.5"/>
+          <use href="#old" x="86" y="-43"/>
+          <use href="#old" x="43" y="-21.5"/>
+        </g>
+        <g class="quick">
+          <use href="#block" color="#ffa929"/>
+          <path d="m-16-30 12 13-12 1Z" fill="#1a2430"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#152932" stroke-width="1.5">
+        <path d="m76 259-28 14m2-11-3 12 22 1M295 142v52l41 21"/>
+        <path class="lead" d="M58 67h45v76" stroke-dasharray="4 4"/><path class="rear" d="M153 53l78-39h137" stroke-dasharray="4 4"/>
+      </g>
+      <g font-family="monospace" font-size="12" font-weight="bold" fill="#142730" letter-spacing="1">
+        <text x="34" y="297">NEXT</text>
+        <text x="295" y="236">HISTORY × 7</text>
+        <text x="56" y="57">QUICK PLAY</text>
+      </g>
+      <circle class="pin" cx="103" cy="143" r="5" fill="#ffa929" stroke="#142730"/>
+    </svg>
+    <div class="controls" hidden>
+      <button type="button" aria-pressed="false">Original</button>
+      <button type="button" aria-pressed="true">History Last</button>
+    </div>
+    <figcaption aria-live="polite">Quick Play goes next. History follows in order.</figcaption>
+  </figure>
+</section>
+<section class="how">
+  <h2>One small change to the queue.</h2>
+  <p>Portal 2 can request details for every map in your history, even when the map files are already on disk. The plugin lets the current lookup finish, then puts pending history lookups behind other requests. Each group keeps its order.</p>
+  <p>Your history limit, Workshop subscriptions and voting stay under the game’s control. Large map downloads and Steam outages can still slow things down.</p>
+</section>
+<section id="install">
+  <h2>Install History Last</h2>
+  <ol>
+    <li><strong>Close Portal 2.</strong> Download <a href="https://github.com/BrotherTill/portal2-history-last/releases/latest/download/history-last.zip">history-last.zip</a> and unpack it.</li>
+    <li><strong>Find the game folder.</strong> In Steam, right-click Portal 2 and choose <b>Manage → Browse local files</b>.</li>
+    <li><strong>Copy both files</strong> into the locations below. Create the <code>addons</code> folder if needed. Keep any other add-ons in place.</li>
+  </ol>
+  <pre>Portal 2/
+├── historylast.dll
+└── portal2/
+    └── addons/
+        └── historylast.vdf</pre>
+  <p>Launch Portal 2 as usual and try <b>Community Test Chambers → Play Single Player Chambers → Quick Play</b>.</p>
+  <details><summary>Will it work on my setup?</summary><p>Designed for the 32-bit Windows version of Portal 2. Tested in single-player on Linux via Proton. Native Linux and macOS builds are unsupported. The plugin checks the queue layout at startup and skips activation if its checks fail. Game updates can still break compatibility.</p></details>
+  <details><summary>How do I remove it?</summary><p>Close the game and delete just the two files shown above. Leave the rest of the folder intact.</p></details>
+</section>
+</main>
+<footer><span>Independent community project. Unaffiliated with Valve.</span><a href="https://github.com/BrotherTill/portal2-history-last/issues">Report an issue ↗</a></footer>
+<script src="demo.js"></script>
+</body>
+</html>

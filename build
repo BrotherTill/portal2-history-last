@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Build the Windows plugin on Linux. Pass --client PATH for optional local validation.
+set -euo pipefail
+cd "$(dirname "$0")"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+flags=(-std=c++17 -Wall -Wextra -Werror -O2)
+g++ "${flags[@]}" test.cpp -o "$tmp/order"
+"$tmp/order"
+g++ "${flags[@]}" check.cpp -o "$tmp/layout"
+python3 check.py "$tmp/layout" "$@"
+mkdir -p dist
+i686-w64-mingw32-g++ "${flags[@]}" -static -shared -s -Wl,--no-insert-timestamp \
+    plugin.cpp -o dist/historylast.dll -lpsapi -luser32
+python3 package.py
