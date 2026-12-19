@@ -11,7 +11,7 @@ buttons.forEach((button, index) => {
   button.addEventListener('click', () => {
     figure.classList.toggle('original', index === 0);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    caption.textContent = index ? message : 'Quick Play waits behind seven history lookups.';
-    title.textContent = index ? description : 'Quick Play at the back of the queue';
+    caption.textContent = index ? message : 'Your map waits for every old chamber.';
+    title.textContent = index ? description : 'Your map behind seven old chambers';
   });
 });

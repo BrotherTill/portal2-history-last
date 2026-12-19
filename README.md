@@ -1,44 +1,35 @@
-# History Last
+# History Last · Faster community maps for Portal 2
 
-[![Latest release](https://img.shields.io/github/v/release/BrotherTill/portal2-history-last)](https://github.com/BrotherTill/portal2-history-last/releases/latest)
+**Community maps taking forever to load?** Congrats, you’re a certified Portal 2 enjoyer.
 
-**Get into Portal 2 Community Test Chambers sooner.** If Quick Play sits on “Retrieving Quick Play list” or times out when you first start the game, hundreds of lookups for old chambers might be ahead of you.
+Play enough chambers and Portal 2 can spend so long checking your history that it times out before it gets to the map you picked. **History Last puts your next map first** and lets the game catch up on your history in the background. You keep your played maps and subscriptions.
 
-[**Download the plugin**](https://github.com/BrotherTill/portal2-history-last/releases/latest/download/history-last.zip) · [Try the queue demo](https://brothertill.github.io/portal2-history-last/) · [Report a problem](https://github.com/BrotherTill/portal2-history-last/issues)
-
-## What changes
-
-Portal 2 can look up details about every chamber in your history, even when the map files are already on disk. History Last lets the active lookup finish and moves pending history requests behind other Workshop metadata requests. Both groups keep their original order.
-
-In one single-player test with more than 200 lookups still waiting, the selected chamber was the next lookup processed. Top Rated reached the loading screen in about four seconds with a cached map. That's one observation, not a benchmark. Steam outages, map downloads and slow connections can still cause delays.
-
-The plugin does not change your history limit, clear played maps, alter subscriptions, cast votes or replace Valve files. It won't fix repeated maps caused by a history limit that's too small. Valve [documents the history setting here](https://store.steampowered.com/oldnews/63177).
+[**Download History Last**](https://github.com/BrotherTill/portal2-history-last/releases/latest/download/history-last.zip) · [Website](https://brothertill.github.io/portal2-history-last/) · [Report a problem](https://github.com/BrotherTill/portal2-history-last/issues)
 
 ## Install
 
-Designed for the **32-bit Windows game**. The plugin has been tested in Portal 2 single-player on Linux through Proton (Steam build 27196539). Native Windows and co-op are unverified. Native Linux and macOS binaries are unsupported.
+1. Close Portal 2 and unzip the download.
+2. In your Steam library, right-click **Portal 2 → Manage → Browse local files**.
+3. Copy `historylast.dll` next to `portal2.exe`. Put `historylast.vdf` in `portal2/addons/` inside the same game folder. Create `addons` if needed.
+4. Launch Portal 2 and play **Community Test Chambers** as usual. The mod starts automatically.
 
-1. Quit Portal 2. Download [history-last.zip](https://github.com/BrotherTill/portal2-history-last/releases/latest/download/history-last.zip) from the release. GitHub's automatic source archives do not include a compiled DLL.
-2. In Steam, right-click **Portal 2 → Manage → Browse local files**.
-3. Unpack the ZIP and copy only the DLL and the `portal2` folder into the folder containing `portal2.exe`. Merge folders and keep other add-ons in place. Check these two paths.
+To uninstall, close the game and delete those two files. To update, replace them with the new versions.
 
-```text
-Portal 2/
-├── historylast.dll
-└── portal2/
-    └── addons/
-        └── historylast.vdf
-```
+**Compatibility** · Made for the 32-bit Windows version of Portal 2. Tested in single-player on Linux via Proton. Native Windows and co-op are untested. Native Linux and macOS builds aren’t supported.
 
-4. Start the game normally. Choose **Community Test Chambers → Play Single Player Chambers → Quick Play**. No console command or launch option is needed.
+**Getting the same chambers over and over?** If you’ve hit Portal 2’s history limit, [try this player’s fix on Steam](https://steamcommunity.com/app/620/discussions/0/3811784380788186928/).
 
-**Update** by closing the game and replacing these two files. **Uninstall** by closing the game and deleting only these two files.
+<details>
+<summary>Troubleshooting</summary>
 
-## Troubleshooting
+If maps still time out, check that the two files are in the right folders. On Linux, make sure Steam is running the Windows game through Proton. The mod can’t speed up large downloads or fix Steam outages.
 
-- If nothing changes, check for an extra folder around the extracted files. On Linux, check that Steam is running the Windows version through Proton.
-- If the game crashes or an update breaks compatibility, remove the two files and retest. This is an unofficial native plugin that depends on internal game structures. It skips activation when its layout checks fail, but those checks cannot guarantee compatibility.
-- For a reproducible problem, include your Steam build, OS, Proton version if applicable, other add-ons, and the menu steps. A short excerpt from `portal2/workshop_log.txt` around “Added query” and “Querying for details” helps. Redact personal information before posting.
+If an update causes problems, remove the two files and try again. When reporting a problem, include your game version, operating system, other add-ons and steps to reproduce it. Please remove personal information from log excerpts.
+
+</details>
+
+<details>
+<summary>How it works, building and testing</summary>
 
 ## Build and test
 
@@ -62,10 +53,6 @@ An optional [GitHub Actions workflow](ci/build.yml) is included for maintainers.
 
 The retail [Source plugin loader](https://sar.portal2.sr/) loads the DLL via a VDF. [Layout discovery](layout.hpp) checks the history and single-player Quick Play request types, their common queue and the expected insertion logic. A [game-thread timer](plugin.cpp) checks pending work roughly every 25 ms. [Stable partitioning](order.hpp) changes only the pending pointer order. In-flight requests stay in place. The plugin skips inconsistent queues and those larger than 4,096 entries. It makes no network requests.
 
-Independent community project, unaffiliated with Valve. Portal 2 and Steam belong to Valve.
+</details>
 
-## License
-
-Copyright © 2026 BrotherTill. History Last is free software licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). It comes without warranty. This license also applies to the original v1.2.0 release.
-
-The release ZIP includes the license and corresponding source in `History-Last-source/`. Only the DLL and VDF are needed to play.
+[GPLv3 only](LICENSE) · © 2026 BrotherTill · Independent community project, unaffiliated with Valve.
